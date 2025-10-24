@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elaheh Mohammadreza — Personal Site</title>
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --panel:#101625;
+      --panel-2:#0e1422;
+      --text:#e6e8ee;
+      --muted:#aab0bf;
+      --border:#1f2a44;
+      --accent:#7c9cff; /* indigo-ish */
+      --accent-2:#22d3ee; /* cyan highlight for chips */
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif}
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1000px; margin:0 auto; padding:24px}
+    .nav{position:sticky; top:0; z-index:10; backdrop-filter:saturate(150%) blur(8px); background:color-mix(in srgb, var(--bg) 70%, transparent); border-bottom:1px solid var(--border)}
+    .nav-inner{display:flex; gap:16px; align-items:center; justify-content:space-between; padding:14px 24px; max-width:1000px; margin:0 auto}
+    .brand{display:flex; gap:12px; align-items:center}
+    .brand .dot{width:28px; height:28px; border-radius:999px; background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+    .brand .meta{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.12em}
+    .links{display:none; gap:18px}
+    .links a{font-size:14px}
+    @media (min-width: 760px){ .links{display:flex} }
+    .hero{padding:40px 24px 10px; background:linear-gradient(180deg, rgba(124,156,255,.08), transparent)}
+    .hero .grid{display:grid; gap:20px}
+    @media (min-width: 860px){ .hero .grid{grid-template-columns: 1.2fr .8fr} }
+    .card{background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; box-shadow:0 2px 24px rgba(0,0,0,.18)}
+    .h1{font-size:34px; line-height:1.2; font-weight:800; margin:0}
+    @media (min-width: 760px){ .h1{font-size:44px} }
+    .muted{color:var(--muted)}
+    .cta{display:inline-flex; gap:10px; align-items:center; padding:10px 14px; border:1px solid var(--border); border-radius:12px; background:var(--panel-2); font-weight:600}
+    .section{scroll-margin-top:80px; padding:28px 24px}
+    .section h2{font-size:24px; margin:0 0 14px; letter-spacing:.01em}
+    .grid{display:grid; gap:16px}
+    @media (min-width: 780px){ .grid-2{grid-template-columns:1fr 1fr} }
+    .badge{display:inline-flex; align-items:center; gap:6px; font-size:12px; border:1px solid var(--border); color:var(--text); padding:4px 8px; border-radius:999px; background:var(--panel-2)}
+    .chip{display:inline-flex; align-items:center; gap:6px; font-size:11px; color:#001018; padding:3px 8px; border-radius:999px; background:var(--accent-2)}
+    ol{margin:0; padding-left:22px}
+    li{margin:10px 0}
+    .footer{border-top:1px solid var(--border); padding:24px; color:var(--muted); display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+    .kvl{display:grid; grid-template-columns:max-content 1fr; gap:6px 14px; font-size:14px}
+    .kvl div.k{color:var(--muted)}
+    .table-like{display:grid; gap:10px}
+    .table-like .row{display:flex; gap:14px; align-items:flex-start; justify-content:space-between; border:1px solid var(--border); border-radius:12px; padding:12px 14px; background:var(--panel)}
+    .row .right{color:var(--muted); white-space:nowrap; margin-left:12px}
+    .pill{display:inline-flex; align-items:center; padding:2px 10px; border-radius:999px; border:1px solid var(--border); background:var(--panel-2); color:var(--muted); font-size:12px}
+    .anchorbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    .anchorbar a{font-size:12px; padding:6px 10px; border:1px solid var(--border); border-radius:999px; background:var(--panel-2)}
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <div class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="dot" aria-hidden="true"></div>
+        <div>
+          <div class="meta">Ph.D. Candidate — Computer Science</div>
+          <div style="font-weight:700">Elaheh Mohammadreza</div>
+        </div>
+      </div>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#news">News & Awards</a>
+        <a href="#papers">Selected Papers</a>
+        <a href="#talks">Conference Presentations</a>
+        <a href="#mentorship">Mentorship</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#funding">Funding</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap grid">
+      <div>
+        <h1 class="h1">Natural, trustworthy control for <span style="text-decoration: underline wavy var(--accent); text-underline-offset:6px">prosthetic hands</span></h1>
+        <p class="muted" style="margin:12px 0 16px">
+          I build human-centered, semi‑autonomous prosthetic hand control systems that fuse EMG with vision,
+          tactile sensing (FSRs), and interactive learning. My research aims to make upper‑limb prostheses
+          more natural, robust, and trustworthy in everyday life.
+        </p>
+        <div class="anchorbar">
+          <a class="pill" href="#news">News</a>
+          <a class="pill" href="#papers">Papers</a>
+          <a class="pill" href="#talks">Talks</a>
+          <a class="pill" href="#contact">Contact</a>
+        </div>
+        <div style="margin-top:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+          <a class="cta" href="#" title="Replace with your Drive link to CV">📄 Download CV (PDF)</a>
+          <span class="muted">St. John’s, NL, Canada</span>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-weight:600; margin-bottom:8px">Contact</div>
+        <div class="kvl">
+          <div class="k">Email</div><div><a href="mailto:emohammadrez@mun.ca">emohammadrez@mun.ca</a></div>
+          <div class="k">Phone</div><div><a href="tel:+17097255453">+1 (709) 725 5453</a></div>
+          <div class="k">Location</div><div>St. John’s, NL, Canada</div>
+        </div>
+        <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap">
+          <!-- Add your profiles -->
+          <!-- <a class="badge" href="https://scholar.google.com/...">Google Scholar</a> -->
+          <!-- <a class="badge" href="https://github.com/...">GitHub</a> -->
+          <!-- <a class="badge" href="https://www.linkedin.com/in/...">LinkedIn</a> -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="wrap">
+      <h2>About</h2>
+      <div class="card">
+        <p>
+          I am a Ph.D. student in Computer Science at Memorial University of Newfoundland (MUN). I design and study
+          semi‑autonomous, human‑in‑the‑loop control for upper‑limb prosthetic hands by combining
+          surface electromyography (EMG), depth/vision cues, tactile sensing (FSR glove), and interactive imitation learning.
+        </p>
+        <p class="muted" style="margin-top:8px">
+          Beyond maximizing offline accuracy, my work focuses on real‑world robustness—posture changes,
+          sensor displacement, and other day‑to‑day factors that influence controllability and user trust.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- News & Awards -->
+  <section id="news" class="section">
+    <div class="wrap">
+      <h2>News & Awards</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="table-like">
+            <div class="row">
+              <div><strong>Research Mobilization Fellowship (Memorial University)</strong><br>
+                <span class="muted">Supporting commercialization of university research via sustainable startup development.</span>
+              </div>
+              <div class="right">May 2025 <span class="chip">Award</span></div>
+            </div>
+            <div class="row">
+              <div><strong>Graduate Research Award (Ph.D.)</strong></div>
+              <div class="right">2025 <span class="chip">Award</span></div>
+            </div>
+            <!-- Add more items as needed -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Papers -->
+  <section id="papers" class="section">
+    <div class="wrap">
+      <h2>Selected Papers</h2>
+      <div class="card">
+        <ol>
+          <li>
+            Mohammadreza, E., Da&nbsp;Fonseca, V. P., &amp; Jiang, X. (2025).
+            <em>Investigating the Impact of Training Protocols on Myoelectric Pattern Recognition Control in Upper‑Limb Amputees</em>.
+            IEEE Transactions on Neural Systems and Rehabilitation Engineering.
+            <br><a href="https://doi.org/10.1109/TNSRE.2025.3555100">https://doi.org/10.1109/TNSRE.2025.3555100</a>
+          </li>
+          <li>
+            Mohammadreza, E., &amp; Safabakhsh, R. (2021).
+            <em>Lecture quality assessment based on audience reactions using machine learning and neural networks</em>.
+            Computers &amp; Education: Artificial Intelligence.
+            <br><a href="https://doi.org/10.1016/j.caeai.2021.100022">https://doi.org/10.1016/j.caeai.2021.100022</a>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conference Presentations -->
+  <section id="talks" class="section">
+    <div class="wrap">
+      <h2>Conference Presentations</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="row" style="display:flex; justify-content:space-between; align-items:flex-start; border:0; padding:0; background:transparent">
+            <div>
+              <strong>Orthotics &amp; Prosthetics Canada (OPC)</strong><br>
+              <span class="muted">Research talk: prosthetic control advancements</span><br>
+              <span class="muted">Canada</span>
+            </div>
+            <div class="right">2024</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row" style="display:flex; justify-content:space-between; align-items:flex-start; border:0; padding:0; background:transparent">
+            <div>
+              <strong>Alberta Robotics &amp; Intelligent Systems Expo (RISE)</strong><br>
+              <span class="muted">Research presentation: semi‑autonomous prosthetic system</span><br>
+              <span class="muted">Alberta, Canada</span>
+            </div>
+            <div class="right">2024</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row" style="display:flex; justify-content:space-between; align-items:flex-start; border:0; padding:0; background:transparent">
+            <div>
+              <strong>ACM ASSETS</strong><br>
+              <span class="muted">Student Volunteer</span><br>
+              <span class="muted">St. John’s, NL</span>
+            </div>
+            <div class="right">2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mentorship -->
+  <section id="mentorship" class="section">
+    <div class="wrap">
+      <h2>Mentorship</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="row" style="display:flex; justify-content:space-between; align-items:flex-start; border:0; padding:0; background:transparent">
+            <div>
+              <strong>Undergraduate Honours Project Mentor</strong><br>
+              <span class="muted">Memorial University</span>
+            </div>
+            <div class="right">2024–2025</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row" style="display:flex; justify-content:space-between; align-items:flex-start; border:0; padding:0; background:transparent">
+            <div>
+              <strong>Master’s Project Mentor</strong><br>
+              <span class="muted">Memorial University</span>
+            </div>
+            <div class="right">2024–2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaching -->
+  <section id="teaching" class="section">
+    <div class="wrap">
+      <h2>Teaching</h2>
+      <div class="card">
+        <ul style="margin:0; padding-left:18px">
+          <li><strong>Topics in Artificial Intelligence</strong> — Teaching Assistant, Memorial University</li>
+          <li><strong>Advanced Human–Computer Interaction</strong> — Teaching Assistant, Memorial University</li>
+          <li><strong>Logic for Computer Science (COMP 1002)</strong> — Teaching Assistant / IA, Memorial University</li>
+          <li><strong>Computer Vision</strong> — Teaching Assistant, Amirkabir University</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Funding & Honors -->
+  <section id="funding" class="section">
+    <div class="wrap">
+      <h2>Funding &amp; Honors</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="row" style="display:flex; justify-content:space-between; align-items:flex-start; border:0; padding:0; background:transparent">
+            <div>
+              <strong>DAAD Scholarship (Exchange)</strong><br>
+              <span class="muted">University of Passau</span>
+            </div>
+            <div class="right">2018</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row" style="display:flex; justify-content:space-between; align-items:flex-start; border:0; padding:0; background:transparent">
+            <div>
+              <strong>Top 0.5% in nationwide M.Sc. exam</strong><br>
+              <span class="muted">Iran</span>
+            </div>
+            <div class="right">2016</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row" style="display:flex; justify-content:space-between; align-items:flex-start; border:0; padding:0; background:transparent">
+            <div>
+              <strong>Top 0.5% in nationwide B.Sc. exam</strong><br>
+              <span class="muted">Iran</span>
+            </div>
+            <div class="right">2011</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <div class="card">
+        <div class="kvl">
+          <div class="k">Email</div><div><a href="mailto:emohammadrez@mun.ca">emohammadrez@mun.ca</a></div>
+          <div class="k">Phone</div><div><a href="tel:+17097255453">+1 (709) 725 5453</a></div>
+          <div class="k">Location</div><div>St. John’s, NL, Canada</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>© <span id="y"></span> Elaheh Mohammadreza</div>
+    <div style="display:flex; gap:14px">
+      <a href="#about">About</a>
+      <a href="#papers">Papers</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    // year
+    document.getElementById('y').textContent = new Date().getFullYear();
+    // smooth anchor scrolling inside Sites frame
+    document.querySelectorAll('a[href^=\"#\"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+  </script>
+</body>
+</html>
